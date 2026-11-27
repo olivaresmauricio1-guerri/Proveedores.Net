@@ -847,6 +847,7 @@ Public Class frmServicios
                     "@Total", totalS,
                     "@UsrM", usuarioId,
                     "@FecM", Date.Now,
+                    "@idsucursal", idSucursal,
                     "@Id", idServicioActual
                 )
                 DSM.Execute(DSM.Proveedores, sqlCabe, params, True)

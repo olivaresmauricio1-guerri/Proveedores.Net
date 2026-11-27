@@ -465,51 +465,31 @@ Partial Class MainForm
         ' MnuVehServicios
         ' 
         MnuVehServicios.Name = "MnuVehServicios"
+        MnuVehServicios.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_SERVICIOS"
         MnuVehServicios.Size = New Size(163, 22)
         MnuVehServicios.Text = "&Servicios"
         ' 
         ' MnuVehVehiculos
         ' 
         MnuVehVehiculos.Name = "MnuVehVehiculos"
-<<<<<<< Updated upstream
-        MnuVehVehiculos.Size = New Size(163, 22)
-=======
         MnuVehVehiculos.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_VEHICULOS"
-        MnuVehVehiculos.Size = New Size(180, 22)
->>>>>>> Stashed changes
+        MnuVehVehiculos.Size = New Size(163, 22)
         MnuVehVehiculos.Text = "&Vehículos"
         ' 
         ' MnuVehTipos
         ' 
         MnuVehTipos.Name = "MnuVehTipos"
-<<<<<<< Updated upstream
-        MnuVehTipos.Size = New Size(163, 22)
-=======
         MnuVehTipos.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_TIPOSERVICIOS"
-        MnuVehTipos.Size = New Size(180, 22)
->>>>>>> Stashed changes
+        MnuVehTipos.Size = New Size(163, 22)
         MnuVehTipos.Text = "Tipos de &Servicio"
         ' 
         ' MnuVehRepuestos
         ' 
         MnuVehRepuestos.Name = "MnuVehRepuestos"
-<<<<<<< Updated upstream
+        MnuVehRepuestos.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_RESPUESTOS"
         MnuVehRepuestos.Size = New Size(163, 22)
         MnuVehRepuestos.Text = "&Repuestos"
         ' 
-=======
-        MnuVehRepuestos.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_RESPUESTOS"
-        MnuVehRepuestos.Size = New Size(180, 22)
-        MnuVehRepuestos.Text = "&Repuestos"
-        ' 
-        ' MnuVehServicios
-        ' 
-        MnuVehServicios.Name = "MnuVehServicios"
-        MnuVehServicios.Tag = "PROVEEDORES_MANTENIMIENTOVEHICULOS_SERVICIOS"
-        MnuVehServicios.Size = New Size(180, 22)
-        MnuVehServicios.Text = "&Servicios"
-        ' 
->>>>>>> Stashed changes
         ' MnuSeg
         ' 
         MnuSeg.DropDownItems.AddRange(New ToolStripItem() {MnuSegInf, ToolStripSeparator8, MnuSegSes, ToolStripSeparator11, MnuSegINI})

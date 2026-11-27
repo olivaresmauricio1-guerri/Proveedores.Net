@@ -59,16 +59,6 @@ Partial Public Class MainForm
     Private ReadOnly habilitadoOriginal As New Dictionary(Of ToolStripMenuItem, Boolean)
 
     Private Sub AplicarOpcionesHabilitadas()
-<<<<<<< Updated upstream
-        Dim autoriz As String = General.OpcionesHabilitadas
-        Dim idx As Integer = 0
-        AplicarEnColeccion(MenuStrip1.Items, autoriz, idx)
-        MnuNom.Visible = True
-        MnuCompras.Visible = True
-        SolicitudComprasToolStripMenuItem.Visible = True
-        ConsultarComprasToolStripMenuItem.Visible = True
-        AutorizarComprasToolStripMenuItem.Visible = True
-=======
         Dim errores As New List(Of String)
         AplicarEnColeccion(MenuStrip1.Items, True, errores)
         If errores.Count > 0 Then
@@ -76,11 +66,15 @@ Partial Public Class MainForm
                             vbCrLf & String.Join(vbCrLf, errores),
                             "Configuracion de permisos", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         End If
->>>>>>> Stashed changes
     End Sub
 
     Private Sub AplicarEnColeccion(items As ToolStripItemCollection, padrePermitido As Boolean, errores As List(Of String))
         For Each item As ToolStripItem In items
+            If item Is SectoresToolStripMenuItem Then
+                ' Sectores se libera temporalmente: todavía no tiene código en el catálogo Menues.
+                item.Visible = True
+                Continue For
+            End If
             If TypeOf item Is ToolStripMenuItem Then
                 Dim menuItem = DirectCast(item, ToolStripMenuItem)
                 If Not visibilidadOriginal.ContainsKey(menuItem) Then
@@ -110,34 +104,9 @@ Partial Public Class MainForm
         Dim separadorPendiente As ToolStripSeparator = Nothing
         For Each item As ToolStripItem In items
             If TypeOf item Is ToolStripSeparator Then
-<<<<<<< Updated upstream
-                Continue For
-            End If
-
-            If item Is SectoresToolStripMenuItem Then
-                ' Sectores se libera temporalmente y no consume una posicion de permisos.
-                item.Visible = True
-                Continue For
-            End If
-
-            If TypeOf item Is ToolStripMenuItem Then
-                idx += 1
-
-                Dim habilitado As Boolean = False
-                If idx <= autoriz.Length Then
-                    habilitado = (autoriz(idx - 1) = "1"c)
-                End If
-
-                item.Visible = habilitado
-
-                Dim menuItem = DirectCast(item, ToolStripMenuItem)
-                If menuItem.DropDownItems IsNot Nothing AndAlso menuItem.DropDownItems.Count > 0 Then
-                    AplicarEnColeccion(menuItem.DropDownItems, autoriz, idx)
-=======
                 item.Visible = False
                 If hayOpcion AndAlso separadorPendiente Is Nothing Then
                     separadorPendiente = DirectCast(item, ToolStripSeparator)
->>>>>>> Stashed changes
                 End If
             ElseIf item.Available Then
                 If separadorPendiente IsNot Nothing Then separadorPendiente.Visible = True
