@@ -451,6 +451,31 @@ Public Class frmProvee
         End If
 
         ' ==========================================
+        ' VALIDAR EXISTENCIA DE CUIT EN LA BASE
+        ' ==========================================
+
+        Dim nroExcluir As Integer? = Nothing
+
+        ' Si estamos modificando, excluimos al proveedor actual.
+        If Not esNuevo Then
+            nroExcluir = CInt(Val(txtNroCuenta.Text))
+        End If
+
+        If txtTipo.Text <> "00-00000000-0" AndAlso
+            ExisteCuitEnBase(txtTipo.Text, nroExcluir) Then
+
+            MessageBox.Show(
+                "Ya existe un proveedor registrado con ese CUIT.",
+                "CUIT duplicado",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning)
+
+            txtTipo.Clear()
+            txtTipo.Focus()
+            Return
+        End If
+
+        ' ==========================================
         ' CONSULTA AFIP SOLO AL AGREGAR
         ' ==========================================
 
@@ -539,6 +564,31 @@ Public Class frmProvee
         End Try
 
     End Sub
+
+    Private Function ExisteCuitEnBase(
+        cuit As String,
+        Optional nroCuentaExcluir As Integer? = Nothing
+    ) As Boolean
+
+        Dim cuitLimpio = New String(
+            cuit.Where(Function(c) Char.IsDigit(c)).ToArray()
+        )
+
+        Dim sql As String =
+        "SELECT TOP 1 NroCuenta, Nombre " &
+        "FROM MaeCtaCte " &
+        "WHERE REPLACE(REPLACE(REPLACE(Cuit, '-', ''), ' ', ''), '.', '') = '" &
+        cuitLimpio & "'"
+
+        If nroCuentaExcluir.HasValue Then
+            sql &= " AND NroCuenta <> " & nroCuentaExcluir.Value
+        End If
+
+        Dim dt = DSM.ExecuteQuery(DSM.Proveedores, sql)
+
+        Return dt.Rows.Count > 0
+
+    End Function
 
     Private Sub dgvProveedores_KeyDown(sender As Object, e As KeyEventArgs) Handles dgvProveedores.KeyDown
         If e.Control AndAlso e.KeyCode = Keys.C Then
