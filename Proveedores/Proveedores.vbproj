@@ -108,4 +108,27 @@
     <Compile Update="frmSeleccionSolicitudCompraUso.Designer.vb"><DependentUpon>frmSeleccionSolicitudCompraUso.vb</DependentUpon></Compile>
     <EmbeddedResource Update="frmSeleccionSolicitudCompraUso.resx"><DependentUpon>frmSeleccionSolicitudCompraUso.vb</DependentUpon></EmbeddedResource>
   </ItemGroup>
+
+  <!-- Versión: se lee de Version.txt. Cada publicación la incrementa (1.0.0 → 1.0.1 … 1.0.99 → 1.1.0). -->
+  <PropertyGroup>
+    <VersionArchivo>$(MSBuildProjectDirectory)\Version.txt</VersionArchivo>
+    <Version>$([System.IO.File]::ReadAllText('$(VersionArchivo)').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <Target Name="IncrementarVersion" BeforeTargets="BeforeBuild" Condition="'$(_IsPublishing)' == 'true'">
+    <PropertyGroup>
+      <VerMayor>$(Version.Split('.')[0])</VerMayor>
+      <VerMenor>$(Version.Split('.')[1])</VerMenor>
+      <VerParche>$([MSBuild]::Add($(Version.Split('.')[2]), 1))</VerParche>
+      <VerMenor Condition="$(VerParche) &gt; 99">$([MSBuild]::Add($(VerMenor), 1))</VerMenor>
+      <VerParche Condition="$(VerParche) &gt; 99">0</VerParche>
+      <Version>$(VerMayor).$(VerMenor).$(VerParche)</Version>
+      <AssemblyVersion>$(Version).0</AssemblyVersion>
+      <FileVersion>$(Version).0</FileVersion>
+      <InformationalVersion>$(Version)</InformationalVersion>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(VersionArchivo)" Lines="$(Version)" Overwrite="true" />
+    <Message Importance="high" Text="Versión publicada: $(Version)" />
+  </Target>
 </Project>

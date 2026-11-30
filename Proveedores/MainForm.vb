@@ -17,7 +17,7 @@ Partial Public Class MainForm
 
     Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         AddHandler Application.Idle, AddressOf AplicarIconoFormularios
-        Me.Text = $"Proveedores V.{My.Application.Info.Version}"
+        Me.Text = $"Proveedores V.{Application.ProductVersion}"
         Me.WindowState = FormWindowState.Maximized
 
         Try
